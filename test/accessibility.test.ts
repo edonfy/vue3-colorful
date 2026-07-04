@@ -81,6 +81,56 @@ describe('Accessibility', () => {
       await interactive.trigger('keydown', { key: 'ArrowDown' })
       expect((wrapper.emitted('change')?.[1]?.[0] as HsvaColor).v).toBe(49)
     })
+
+    it('supports saturation boundary keys and large steps', async () => {
+      const wrapper = mount(Saturation, {
+        props: { hsva: { h: 0, s: 50, v: 50, a: 1 } },
+      })
+      const interactive = wrapper.find('[role="slider"]')
+
+      await interactive.trigger('keydown', { key: 'ArrowRight', shiftKey: true })
+      await interactive.trigger('keydown', { key: 'Home' })
+      await interactive.trigger('keydown', { key: 'End' })
+      await interactive.trigger('keydown', { key: 'PageUp' })
+      await interactive.trigger('keydown', { key: 'PageDown' })
+
+      const changes = wrapper.emitted('change') ?? []
+      expect((changes[0]?.[0] as HsvaColor).s).toBe(60)
+      expect((changes[1]?.[0] as HsvaColor).s).toBe(0)
+      expect((changes[2]?.[0] as HsvaColor).s).toBe(100)
+      expect((changes[3]?.[0] as HsvaColor).v).toBe(100)
+      expect((changes[4]?.[0] as HsvaColor).v).toBe(0)
+      expect(wrapper.emitted('changeComplete')).toHaveLength(5)
+    })
+
+    it('does not emit saturation key changes while disabled or read-only', async () => {
+      const disabledWrapper = mount(Saturation, {
+        props: { hsva: { h: 0, s: 50, v: 50, a: 1 }, disabled: true },
+      })
+      const readOnlyWrapper = mount(Saturation, {
+        props: { hsva: { h: 0, s: 50, v: 50, a: 1 }, readOnly: true },
+      })
+
+      await disabledWrapper.find('[role="slider"]').trigger('keydown', { key: 'ArrowRight' })
+      await readOnlyWrapper.find('[role="slider"]').trigger('keydown', { key: 'ArrowRight' })
+
+      expect(disabledWrapper.emitted('change')).toBeUndefined()
+      expect(readOnlyWrapper.emitted('change')).toBeUndefined()
+    })
+
+    it('renders custom saturation track and pointer slots', () => {
+      const wrapper = mount(Saturation, {
+        props: { hsva: { h: 0, s: 50, v: 50, a: 1 } },
+        slots: {
+          track: '<div class="custom-track"></div>',
+          pointer: '<div class="custom-pointer"></div>',
+        },
+      })
+
+      expect(wrapper.find('.custom-track').exists()).toBe(true)
+      expect(wrapper.find('.custom-pointer').exists()).toBe(true)
+      expect(wrapper.findComponent({ name: 'Pointer' }).exists()).toBe(false)
+    })
   })
 
   describe('Alpha Keyboard Navigation', () => {

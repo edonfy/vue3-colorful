@@ -4,12 +4,12 @@ Baseline generated from the current `dist/` artifacts.
 
 | File                     |           Raw |         Gzip |       Brotli |
 | ------------------------ | ------------: | -----------: | -----------: |
-| `dist/index.cjs`         |      1.49 KiB |        616 B |        536 B |
-| `dist/index.js`          |      1.73 KiB |        636 B |        557 B |
-| `dist/popover.cjs`       |      4.89 KiB |     1.85 KiB |     1.62 KiB |
-| `dist/popover.js`        |      6.55 KiB |     2.12 KiB |     1.84 KiB |
-| `dist/vue3-colorful.css` |      9.82 KiB |     2.38 KiB |     2.06 KiB |
-| **Total**                | **24.48 KiB** | **7.57 KiB** | **6.59 KiB** |
+| `dist/index.cjs`         |      1.43 KiB |        607 B |        521 B |
+| `dist/index.js`          |      1.66 KiB |        670 B |        589 B |
+| `dist/popover.cjs`       |      4.75 KiB |     1.78 KiB |     1.56 KiB |
+| `dist/popover.js`        |      6.00 KiB |     2.09 KiB |     1.84 KiB |
+| `dist/vue3-colorful.css` |      9.60 KiB |     2.32 KiB |     2.02 KiB |
+| **Total**                | **23.45 KiB** | **7.44 KiB** | **6.50 KiB** |
 
 ## Refresh
 

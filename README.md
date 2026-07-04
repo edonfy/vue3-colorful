@@ -3,8 +3,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/vue3-colorful"><img src="https://img.shields.io/npm/v/vue3-colorful" alt="npm version"></a>
   <a href="https://github.com/edonfy/vue3-colorful/actions"><img src="https://github.com/edonfy/vue3-colorful/workflows/CI/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/coverage-92%25-green" alt="Coverage">
-  <img src="https://img.shields.io/badge/esm%20gzip-~10.3KB-blue" alt="Size">
+  <img src="https://img.shields.io/badge/coverage-%E2%89%A580%25-green" alt="Coverage >=80%">
+  <img src="https://img.shields.io/badge/gzip%20total-7.4KB-blue" alt="Size">
 </p>
 
 <p align="center">
@@ -295,9 +295,24 @@ Custom labels:
     colorInput: '颜色值',
     clearColor: '清空颜色',
     invalidColorFormat: '颜色格式错误',
+    presets: '预设颜色',
+    recentColors: '最近使用的颜色',
   }}
 />
 ```
+
+Available label keys:
+
+| Key                     | Default                                    |
+| ----------------------- | ------------------------------------------ |
+| `colorInput`            | `Color value`                              |
+| `clearColor`            | `Clear color`                              |
+| `invalidColorFormat`    | `Invalid color format`                     |
+| `chooseColor`           | `Choose color`                             |
+| `pickColorFromScreen`   | `Pick color from screen`                   |
+| `eyedropperUnsupported` | `EyeDropper not supported in this browser` |
+| `presets`               | `Color presets`                            |
+| `recentColors`          | `Recent colors`                            |
 
 ### Accepted `modelValue` Formats
 

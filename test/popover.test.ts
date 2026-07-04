@@ -108,6 +108,37 @@ describe('ColorPickerPopover', () => {
     expect(isOpen(wrapper.vm)).toBe(true)
   })
 
+  it('supports keyboard toggling for a non-button custom trigger', async () => {
+    const wrapper = mount(ColorPickerPopover, {
+      props: { modelValue: '#ffffff' },
+      slots: {
+        default: '<span class="custom-trigger">Click me</span>',
+      },
+    })
+
+    const trigger = wrapper.find('span.custom-trigger')
+
+    expect(trigger.attributes('role')).toBe('button')
+    expect(trigger.attributes('tabindex')).toBe('0')
+
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(isOpen(wrapper.vm)).toBe(true)
+
+    await trigger.trigger('keydown', { key: ' ' })
+    expect(isOpen(wrapper.vm)).toBe(false)
+  })
+
+  it('preserves an explicit button type on a custom trigger', () => {
+    const wrapper = mount(ColorPickerPopover, {
+      props: { modelValue: '#ffffff' },
+      slots: {
+        default: '<button class="custom-trigger" type="submit">Submit</button>',
+      },
+    })
+
+    expect(wrapper.find('button.custom-trigger').attributes('type')).toBe('submit')
+  })
+
   it('falls back to the legacy trigger without throwing when process is unavailable', () => {
     vi.stubGlobal('process', undefined)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})

@@ -2,7 +2,7 @@ import js from '@eslint/js'
 import ts from 'typescript-eslint'
 import vue from 'eslint-plugin-vue'
 import prettier from 'eslint-config-prettier'
-import vitest from 'eslint-plugin-vitest'
+import vitest from '@vitest/eslint-plugin'
 import globals from 'globals'
 
 export default ts.config(
@@ -12,12 +12,7 @@ export default ts.config(
   prettier,
   {
     files: ['test/**/*.ts'],
-    plugins: {
-      vitest,
-    },
-    rules: {
-      ...vitest.configs.recommended.rules,
-    },
+    ...vitest.configs.recommended,
   },
   {
     ignores: [

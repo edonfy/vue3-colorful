@@ -1,5 +1,7 @@
 import { defineComponent, PropType } from 'vue'
 import Presets from './Presets'
+import { ColorPickerLabels } from '../types'
+import { getColorPickerLabel } from './labels'
 
 export default defineComponent({
   name: 'PickerRecentSection',
@@ -25,6 +27,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    labels: {
+      type: Object as PropType<Partial<ColorPickerLabels>>,
+      default: () => ({}),
+    },
   },
 
   emits: ['colorSelect', 'colorSelectStart'],
@@ -42,7 +48,7 @@ export default defineComponent({
           disabled={props.disabled}
           readOnly={props.readOnly}
           sectionClass="vue3-colorful__recent"
-          sectionLabel="Recent colors"
+          sectionLabel={getColorPickerLabel(props.labels, 'recentColors')}
           onSelectStart={() => emit('colorSelectStart')}
           onSelect={(color) => emit('colorSelect', color)}
         />

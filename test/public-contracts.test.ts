@@ -14,6 +14,7 @@ const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8')) as Packa
 const readme = readFileSync('./README.md', 'utf-8')
 const contributing = readFileSync('./CONTRIBUTING.md', 'utf-8')
 const sourceIndex = readFileSync('./src/index.ts', 'utf-8')
+const sizeBaseline = readFileSync('./docs/size-baseline.md', 'utf-8')
 
 const getReadmeSection = (heading: string): string => {
   const sectionHeading = `## ${heading}`
@@ -71,6 +72,20 @@ describe('Public contracts', () => {
     expect(packageJson.scripts['size:baseline']).toBe('node ./scripts/size-report.mjs --write')
     expect(packageJson.scripts.perf).toBe('node ./scripts/perf-baseline.mjs')
     expect(packageJson.scripts['perf:baseline']).toBe('node ./scripts/perf-baseline.mjs --write')
+  })
+
+  it('keeps README status badges policy-based and aligned with the size baseline', () => {
+    const baselineTotalGzip = sizeBaseline.match(
+      /\| \*\*Total\*\*\s+\| \*\*[^|]+\*\*\s+\| \*\*([\d.]+) KiB\*\*/u
+    )
+    const readmeTotalGzip = readme.match(/badge\/gzip%20total-([\d.]+)KB-blue/u)
+
+    expect(readme).toContain('badge/coverage-%E2%89%A580%25-green')
+    expect(readme).not.toContain('coverage-92%25')
+    expect(readme).not.toContain('esm%20gzip-~10.3KB')
+    expect(baselineTotalGzip?.[1]).toBeDefined()
+    expect(readmeTotalGzip?.[1]).toBeDefined()
+    expect(Number(readmeTotalGzip?.[1])).toBeCloseTo(Number(baselineTotalGzip?.[1]), 1)
   })
 
   it('rewrites declaration imports away from source aliases', () => {

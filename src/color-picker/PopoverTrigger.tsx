@@ -1,5 +1,6 @@
 import { cloneVNode, defineComponent, isVNode, PropType, Ref, VNode } from 'vue'
 import { AnyColor, ColorPickerLabels } from '../types'
+import { isNonProductionEnvironment } from '../utils/env'
 import { getColorPickerLabel } from './labels'
 
 export default defineComponent({
@@ -91,11 +92,7 @@ export default defineComponent({
       const triggerNode = nodes.length === 1 && isVNode(nodes[0]) ? nodes[0] : null
 
       if (!triggerNode || typeof triggerNode.type !== 'string') {
-        if (
-          typeof process !== 'undefined' &&
-          process.env &&
-          process.env.NODE_ENV !== 'production'
-        ) {
+        if (isNonProductionEnvironment()) {
           console.warn(
             '[vue3-colorful] ColorPickerPopover custom trigger should return a single native element.'
           )
