@@ -251,8 +251,8 @@ The preferred default is to use `github.token` where possible and avoid custom l
 1. Rewrite `ci.yml` so it only contains validation jobs.
 2. Rewrite `release.yml` to be tag-driven and remove `changesets/action`.
 3. Remove release-on-branch behavior.
-4. Fold Pages deployment logic into `release.yml`.
-5. Delete `deploy-pages.yml`.
+4. Deploy the example site as a dependent release job.
+5. Keep a single Pages deployment definition.
 6. Validate YAML structure locally.
 7. Run local checks that correspond to the new workflow responsibilities.
 8. Land the workflow change.
@@ -261,16 +261,21 @@ The preferred default is to use `github.token` where possible and avoid custom l
    - `release.yml` publishes npm from the tag
    - `release.yml` deploys the example site from the same tag
 
+2026-07-04 amendment: the final implementation keeps
+`.github/workflows/deploy-example.yml` as a separate reusable workflow instead
+of inlining all Pages deployment steps into `release.yml`. `release.yml` calls
+that workflow via `workflow_call` from both release flows, so deployment remains
+part of the release run graph without API-dispatch decoupling. Manual
+`workflow_dispatch` remains available for explicit redeploys, while the deploy
+definition stays in exactly one workflow file.
+
 ## Implementation Scope
 
 ### Files To Modify
 
 - `.github/workflows/ci.yml`
 - `.github/workflows/release.yml`
-
-### Files To Delete
-
-- `.github/workflows/deploy-pages.yml`
+- `.github/workflows/deploy-example.yml`
 
 ### Files That May Need Light Documentation Updates
 
@@ -286,6 +291,7 @@ The rebuild is successful when all of the following are true:
 - `ci.yml` is the only workflow that runs on normal pushes and pull requests for validation.
 - `release.yml` runs only on pushed version tags.
 - A pushed `vX.Y.Z` tag publishes npm only when `package.json.version === X.Y.Z`.
-- The example site deploys only from the release tag flow.
+- The example site deploys from release flows through the reusable
+  `deploy-example.yml` workflow.
 - No workflow performs automatic version calculation or branch-triggered publishing.
 - The workflow files are easier to reason about because each one has a single clear purpose.

@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Treat `null` and `undefined` `modelValue` updates as blank clears, matching empty-string behavior.
 - Add SSR render coverage for core picker entries and broaden `useInteraction` drag behavior coverage.
 - Defer drag `getBoundingClientRect()` reads into the requestAnimationFrame path to reduce per-pointermove layout work.
+- Add localized label keys for preset and recent-color sections.
+- Support `@floating-ui/vue` v2 while preserving v1 compatibility.
+- Refresh the bundle size baseline after the Vite 8 build output update.
+- Move release example deployment into a reusable workflow.
+- Align the package Node.js engine floor with the upgraded Vite and ESLint toolchain.
 
 ## 0.5.5 (2026-05-12)
 

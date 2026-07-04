@@ -1,6 +1,7 @@
 import { defineComponent, PropType } from 'vue'
 import Presets from './Presets'
-import { PresetCollectionItem } from '../types'
+import { ColorPickerLabels, PresetCollectionItem } from '../types'
+import { getColorPickerLabel } from './labels'
 
 export default defineComponent({
   name: 'PickerPresetsSection',
@@ -22,6 +23,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    labels: {
+      type: Object as PropType<Partial<ColorPickerLabels>>,
+      default: () => ({}),
+    },
   },
 
   emits: ['colorSelect', 'colorSelectStart'],
@@ -38,6 +43,7 @@ export default defineComponent({
           activeColor={props.activeColor}
           disabled={props.disabled}
           readOnly={props.readOnly}
+          sectionLabel={getColorPickerLabel(props.labels, 'presets')}
           onSelectStart={() => emit('colorSelectStart')}
           onSelect={(color) => emit('colorSelect', color)}
         />

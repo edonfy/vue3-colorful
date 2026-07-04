@@ -7,24 +7,24 @@ done.
 
 ## Execution order & status
 
-| Plan | Title                                                             | Priority | Effort | Depends on | Status                                                                                     |
-| ---- | ----------------------------------------------------------------- | -------- | ------ | ---------- | ------------------------------------------------------------------------------------------ |
-| 001  | Clamp out-of-range values in color string/object parsing          | P1       | M      | —          | DONE                                                                                       |
-| 002  | Stop leaking shared cached objects from the conversion memoizer   | P1       | S      | 001        | DONE                                                                                       |
-| 003  | Make null/undefined modelValue clear the picker like `''`         | P2       | S      | —          | DONE                                                                                       |
-| 004  | Characterization tests for the useInteraction drag composable     | P1       | M      | —          | DONE                                                                                       |
-| 005  | Move the per-pointermove layout read inside the rAF throttle      | P2       | S      | 004        | DONE                                                                                       |
-| 006  | SSR render tests for the core picker components                   | P2       | S      | —          | DONE                                                                                       |
-| 007  | Wire the size gate into CI; stop double-running tests             | P1       | S      | —          | BLOCKED (fresh build makes `pnpm size:check` fail; maintainer must decide baseline update) |
-| 008  | Localizable recent-colors / presets section labels                | P2       | S      | —          | TODO                                                                                       |
-| 009  | Truthful README coverage and size badges                          | P3       | S      | —          | TODO                                                                                       |
-| 010  | Dev-dependency and manifest hygiene cleanup                       | P3       | S      | —          | TODO                                                                                       |
-| 011  | Resolve the .gitignore contradiction over tracked specs           | P3       | S      | —          | TODO                                                                                       |
-| 012  | Reconcile release/deploy workflows with the 2026-03-28 spec       | P3       | M      | —          | TODO                                                                                       |
-| 013  | Support @floating-ui/vue v2 in the popover entry                  | P3       | M      | —          | TODO                                                                                       |
-| 014  | Sequenced major-version upgrades of the toolchain                 | P3       | L      | 007, 010   | TODO                                                                                       |
-| 015  | Design spike: public API for recent colors                        | P3       | M      | —          | TODO                                                                                       |
-| 016  | Design spike: staging document for the Focus Frame redesign build | P2       | M      | —          | DONE (`plans/016-outcome-redesign-staging.md`)                                             |
+| Plan | Title                                                             | Priority | Effort | Depends on | Status                                                                 |
+| ---- | ----------------------------------------------------------------- | -------- | ------ | ---------- | ---------------------------------------------------------------------- |
+| 001  | Clamp out-of-range values in color string/object parsing          | P1       | M      | —          | DONE                                                                   |
+| 002  | Stop leaking shared cached objects from the conversion memoizer   | P1       | S      | 001        | DONE                                                                   |
+| 003  | Make null/undefined modelValue clear the picker like `''`         | P2       | S      | —          | DONE                                                                   |
+| 004  | Characterization tests for the useInteraction drag composable     | P1       | M      | —          | DONE                                                                   |
+| 005  | Move the per-pointermove layout read inside the rAF throttle      | P2       | S      | 004        | DONE                                                                   |
+| 006  | SSR render tests for the core picker components                   | P2       | S      | —          | DONE                                                                   |
+| 007  | Wire the size gate into CI; stop double-running tests             | P1       | S      | —          | DONE                                                                   |
+| 008  | Localizable recent-colors / presets section labels                | P2       | S      | —          | DONE                                                                   |
+| 009  | Truthful README coverage and size badges                          | P3       | S      | —          | DONE                                                                   |
+| 010  | Dev-dependency and manifest hygiene cleanup                       | P3       | S      | —          | DONE                                                                   |
+| 011  | Resolve the .gitignore contradiction over tracked specs           | P3       | S      | —          | DONE                                                                   |
+| 012  | Reconcile release/deploy workflows with the 2026-03-28 spec       | P3       | M      | —          | DONE (unvalidated until next tag release)                              |
+| 013  | Support @floating-ui/vue v2 in the popover entry                  | P3       | M      | —          | DONE                                                                   |
+| 014  | Sequenced major-version upgrades of the toolchain                 | P3       | L      | 007, 010   | DONE                                                                   |
+| 015  | Design spike: public API for recent colors                        | P3       | M      | —          | DONE (`docs/superpowers/specs/2026-07-04-recent-colors-api-design.md`) |
+| 016  | Design spike: staging document for the Focus Frame redesign build | P2       | M      | —          | DONE (`plans/016-outcome-redesign-staging.md`)                         |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale).
 

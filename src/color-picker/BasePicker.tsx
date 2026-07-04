@@ -164,6 +164,7 @@ export default defineComponent({
           activeColor={props.activeColor}
           disabled={props.disabled}
           readOnly={props.readOnly}
+          labels={props.labels}
           onColorSelectStart={() => emit('colorSelectStart')}
           onColorSelect={(color: string) => emit('colorSelect', color)}
         />
@@ -173,6 +174,7 @@ export default defineComponent({
           activeColor={props.activeColor}
           disabled={props.disabled}
           readOnly={props.readOnly}
+          labels={props.labels}
           onColorSelectStart={() => emit('colorSelectStart')}
           onColorSelect={(color: string) => emit('colorSelect', color)}
         />

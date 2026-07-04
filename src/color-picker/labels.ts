@@ -7,6 +7,8 @@ export const defaultColorPickerLabels: ColorPickerLabels = Object.freeze({
   chooseColor: 'Choose color',
   pickColorFromScreen: 'Pick color from screen',
   eyedropperUnsupported: 'EyeDropper not supported in this browser',
+  presets: 'Color presets',
+  recentColors: 'Recent colors',
 })
 
 export const getColorPickerLabel = (

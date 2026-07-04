@@ -1,5 +1,6 @@
 import { onMounted, onUnmounted, reactive, Ref } from 'vue'
 import { clamp } from '../utils/clamp'
+import { isNonProductionEnvironment } from '../utils/env'
 
 export interface Interaction {
   left: number
@@ -79,11 +80,7 @@ export const useInteraction = (
       try {
         rootRef.value.setPointerCapture(e.pointerId)
       } catch (err) {
-        if (
-          typeof process !== 'undefined' &&
-          process.env &&
-          process.env.NODE_ENV !== 'production'
-        ) {
+        if (isNonProductionEnvironment()) {
           console.warn('[vue3-colorful] setPointerCapture failed', err)
         }
       }
@@ -122,11 +119,7 @@ export const useInteraction = (
       try {
         rootRef.value.releasePointerCapture(e.pointerId)
       } catch (err) {
-        if (
-          typeof process !== 'undefined' &&
-          process.env &&
-          process.env.NODE_ENV !== 'production'
-        ) {
+        if (isNonProductionEnvironment()) {
           console.warn('[vue3-colorful] releasePointerCapture failed', err)
         }
       }

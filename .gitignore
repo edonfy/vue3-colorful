@@ -36,7 +36,8 @@ coverage
 test-results
 playwright-report
 .worktrees
-docs/superpowers/
+docs/superpowers/*
+!docs/superpowers/specs/
 .superpowers/
 .claude/
 .gstack/

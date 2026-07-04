@@ -6,7 +6,7 @@
 > report — do not improvise. When done, update the status row for this plan
 > in `plans/README.md`.
 >
-> **Drift check (run first)**: `git diff --stat a9f15a3..HEAD -- package.json eslint.config.js pnpm-lock.yaml`
+> **Drift check (run first)**: `git diff --stat 078a65f..HEAD -- package.json eslint.config.js pnpm-lock.yaml`
 > On mismatch with the excerpts below, STOP.
 
 ## Status
@@ -16,7 +16,7 @@
 - **Risk**: LOW
 - **Depends on**: none
 - **Category**: dx
-- **Planned at**: commit `a9f15a3`, 2026-07-04
+- **Planned at**: commit `078a65f`, 2026-07-04
 
 ## Why this matters
 

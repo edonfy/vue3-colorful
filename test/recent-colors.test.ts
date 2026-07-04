@@ -88,6 +88,43 @@ describe('ColorPickerPanel recent colors', () => {
     expect(getRecentTitles(wrapper)).toEqual(['#ff0000'])
   })
 
+  it('uses the default recent-colors section label', async () => {
+    const wrapper = mount(ColorPickerPanel, {
+      props: {
+        modelValue: '#111111',
+        showRecent: true,
+        showInput: true,
+      },
+    })
+
+    const input = wrapper.find('input')
+    await input.setValue('#ff0000')
+    await input.trigger('blur')
+
+    expect(wrapper.find('.vue3-colorful__recent').attributes('aria-label')).toBe('Recent colors')
+  })
+
+  it('allows overriding the recent-colors section label', async () => {
+    const wrapper = mount(ColorPickerPanel, {
+      props: {
+        modelValue: '#111111',
+        showRecent: true,
+        showInput: true,
+        labels: {
+          recentColors: 'Zuletzt verwendet',
+        },
+      },
+    })
+
+    const input = wrapper.find('input')
+    await input.setValue('#ff0000')
+    await input.trigger('blur')
+
+    expect(wrapper.find('.vue3-colorful__recent').attributes('aria-label')).toBe(
+      'Zuletzt verwendet'
+    )
+  })
+
   it('does not record a recent color when a change completes without a new commit', async () => {
     const wrapper = mount(ColorPickerPanel, {
       props: {

@@ -59,6 +59,8 @@ export interface ColorPickerLabels {
   chooseColor: string
   pickColorFromScreen: string
   eyedropperUnsupported: string
+  presets: string
+  recentColors: string
 }
 
 export type ObjectColor =

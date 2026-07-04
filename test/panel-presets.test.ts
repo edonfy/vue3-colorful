@@ -22,8 +22,23 @@ describe('ColorPickerPanel presets', () => {
     })
 
     expect(wrapper.findAll('.vue3-colorful__preset')).toHaveLength(2)
+    expect(wrapper.find('.vue3-colorful__presets').attributes('aria-label')).toBe('Color presets')
     expect(wrapper.find('[title="Primary"]').exists()).toBe(true)
     expect(wrapper.findAll('.vue3-colorful__preset--active')).toHaveLength(1)
+  })
+
+  it('allows overriding the presets section label', () => {
+    const wrapper = mount(ColorPickerPanel, {
+      props: {
+        modelValue: '#3b82f6',
+        presets: ['#ffffff'],
+        labels: {
+          presets: 'Markenfarben',
+        },
+      },
+    })
+
+    expect(wrapper.find('.vue3-colorful__presets').attributes('aria-label')).toBe('Markenfarben')
   })
 
   it('commits preset selections', async () => {

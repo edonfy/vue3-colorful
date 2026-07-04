@@ -52,14 +52,19 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Check bundle size
+        if: matrix.node-version == '20.x'
+        run: pnpm size:check
+
       - name: Build example
         if: matrix.node-version == '20.x'
         run: pnpm build:example
 
       - name: Test
+        if: matrix.node-version != '20.x'
         run: pnpm test:run
 
-      - name: Check test coverage
+      - name: Test with coverage
         if: matrix.node-version == '20.x'
         run: pnpm test:coverage
 
