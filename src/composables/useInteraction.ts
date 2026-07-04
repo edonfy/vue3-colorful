@@ -6,14 +6,31 @@ export interface Interaction {
   top: number
 }
 
-const getRelativePosition = (node: HTMLElement, event: PointerEvent | MouseEvent | TouchEvent) => {
-  const rect = node.getBoundingClientRect()
+interface PointerCoordinates {
+  clientX: number
+  clientY: number
+}
+
+const getEventPointer = (event: PointerEvent | MouseEvent | TouchEvent): PointerCoordinates => {
   const pointer = 'touches' in event ? event.touches[0] : (event as MouseEvent)
+
+  return {
+    clientX: pointer.clientX,
+    clientY: pointer.clientY,
+  }
+}
+
+const positionFromPoint = (node: HTMLElement, pointer: PointerCoordinates): Interaction => {
+  const rect = node.getBoundingClientRect()
 
   return {
     left: clamp((pointer.clientX - rect.left) / rect.width),
     top: clamp((pointer.clientY - rect.top) / rect.height),
   }
+}
+
+const getRelativePosition = (node: HTMLElement, event: PointerEvent | MouseEvent | TouchEvent) => {
+  return positionFromPoint(node, getEventPointer(event))
 }
 
 export interface UseInteractionOptions {
@@ -40,7 +57,7 @@ export const useInteraction = (
 
   let isStart = false
   let frameId: number | null = null
-  let latestPosition: Interaction | null = null
+  let latestPointer: PointerCoordinates | null = null
 
   const updatePosition = (position: Interaction) => {
     interaction.left = position.left
@@ -73,19 +90,18 @@ export const useInteraction = (
     }
 
     const position = getRelativePosition(rootRef.value, e)
-    latestPosition = position
     updatePosition(position)
   }
 
   const move = (e: PointerEvent | MouseEvent | TouchEvent) => {
     if (isStart && rootRef.value) {
       e.preventDefault()
-      latestPosition = getRelativePosition(rootRef.value, e)
+      latestPointer = getEventPointer(e)
 
       if (frameId === null) {
         frameId = requestAnimationFrame(() => {
-          if (latestPosition) {
-            updatePosition(latestPosition)
+          if (latestPointer && rootRef.value) {
+            updatePosition(positionFromPoint(rootRef.value, latestPointer))
           }
           frameId = null
         })

@@ -35,8 +35,10 @@ import {
   rgbaToHsva,
   rgbaToRgb,
   rgbaStringToHsva,
+  normalizeHue,
   roundHsva,
 } from './convert'
+import { clamp } from './clamp'
 
 interface Converter {
   parse: (color: string) => HsvaColor
@@ -149,39 +151,43 @@ export const parseColorValue = (color: AnyColor): HsvaColor => {
   if (isObjectColor(color)) {
     if (isRgbColor(color)) {
       return rgbaToHsva({
-        r: color.r,
-        g: color.g,
-        b: color.b,
-        a: 'a' in color && typeof color.a === 'number' ? color.a : 1,
+        r: clamp(color.r, 0, 255),
+        g: clamp(color.g, 0, 255),
+        b: clamp(color.b, 0, 255),
+        a: clamp('a' in color && typeof color.a === 'number' ? color.a : 1, 0, 1),
       })
     }
 
     if (isHslColor(color)) {
       return hslaToHsva({
-        h: color.h,
-        s: color.s,
-        l: color.l,
-        a: 'a' in color && typeof color.a === 'number' ? color.a : 1,
+        h: normalizeHue(color.h),
+        s: clamp(color.s, 0, 100),
+        l: clamp(color.l, 0, 100),
+        a: clamp('a' in color && typeof color.a === 'number' ? color.a : 1, 0, 1),
       })
     }
 
     if (isHsvColor(color)) {
       return roundHsva({
-        h: color.h,
-        s: color.s,
-        v: color.v,
-        a: 'a' in color && typeof color.a === 'number' ? color.a : 1,
+        h: normalizeHue(color.h),
+        s: clamp(color.s, 0, 100),
+        v: clamp(color.v, 0, 100),
+        a: clamp('a' in color && typeof color.a === 'number' ? color.a : 1, 0, 1),
       })
     }
 
     if (isHwbColor(color)) {
-      return hwbStringToHsva(
-        `hwb(${color.h} ${color.w}% ${color.b}%${'a' in color && typeof color.a === 'number' ? ` / ${color.a}` : ''})`
-      )
+      const alpha = 'a' in color && typeof color.a === 'number' ? ` / ${clamp(color.a, 0, 1)}` : ''
+      return hwbStringToHsva(`hwb(${normalizeHue(color.h)} ${color.w}% ${color.b}%${alpha})`)
     }
 
     if (isCmykColor(color)) {
-      return cmykToHsva(color)
+      return cmykToHsva({
+        c: clamp(color.c, 0, 100),
+        m: clamp(color.m, 0, 100),
+        y: clamp(color.y, 0, 100),
+        k: clamp(color.k, 0, 100),
+      })
     }
 
     throw new Error('Unsupported object color format')
@@ -209,12 +215,12 @@ export const formatColorValue = (
 
   if (model === 'rgb') {
     const rgba = hsvaToRgba(hsva)
-    return showAlpha ? rgba : rgbaToRgb(rgba)
+    return showAlpha ? { ...rgba } : rgbaToRgb(rgba)
   }
 
   if (model === 'hsl') {
     const hsla = hsvaToHsla(hsva)
-    return showAlpha ? hsla : hslaToHsl(hsla)
+    return showAlpha ? { ...hsla } : hslaToHsl(hsla)
   }
 
   if (model === 'hsv' || model === 'hex') {

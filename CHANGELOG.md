@@ -5,6 +5,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 0.5.6 (2026-07-04)
+
+### Patch Changes
+
+- Clamp out-of-range RGB, HSL, HSV, HWB, and CMYK parse inputs at color boundaries and normalize hue values.
+- Return defensive object copies from formatted RGB/HSL values so consumers cannot mutate shared conversion cache entries.
+- Treat `null` and `undefined` `modelValue` updates as blank clears, matching empty-string behavior.
+- Add SSR render coverage for core picker entries and broaden `useInteraction` drag behavior coverage.
+- Defer drag `getBoundingClientRect()` reads into the requestAnimationFrame path to reduce per-pointermove layout work.
+
 ## 0.5.5 (2026-05-12)
 
 ### Patch Changes

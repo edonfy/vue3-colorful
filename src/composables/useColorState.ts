@@ -77,24 +77,22 @@ export function useColorState(options: UseColorStateOptions): UseColorStateRetur
       return
     }
 
-    if (newValue !== undefined && newValue !== null) {
-      if (isBlankColorValue(newValue)) {
-        hsva.value = createDefaultHsva()
-        isBlank.value = true
-        lastCommittedValue.value = ''
-        lastActiveValue.value = ''
-        return
-      }
+    if (isBlankColorValue(newValue)) {
+      hsva.value = createDefaultHsva()
+      isBlank.value = true
+      lastCommittedValue.value = ''
+      lastActiveValue.value = ''
+      return
+    }
 
-      try {
-        hsva.value = parseColorValue(newValue)
-        isBlank.value = false
-        lastCommittedValue.value = newValue
-        lastActiveValue.value = formatOutputValue()
-      } catch {
-        console.warn(`[vue3-colorful] Invalid color value: ${newValue}`)
-        lastCommittedValue.value = newValue
-      }
+    try {
+      hsva.value = parseColorValue(newValue)
+      isBlank.value = false
+      lastCommittedValue.value = newValue
+      lastActiveValue.value = formatOutputValue()
+    } catch {
+      console.warn(`[vue3-colorful] Invalid color value: ${newValue}`)
+      lastCommittedValue.value = newValue
     }
   })
 

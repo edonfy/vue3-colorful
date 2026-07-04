@@ -1,3 +1,4 @@
+import { clamp } from './clamp'
 import { round } from './round'
 import {
   RgbaColor,
@@ -32,6 +33,9 @@ const COLOR_PATTERNS = {
   rgb: /^rgba?\(\s*(-?\d*\.?\d+)(%)?[,\s]+(-?\d*\.?\d+)(%)?[,\s]+(-?\d*\.?\d+)(%)?,?\s*[/\s]*(-?\d*\.?\d+)?(%)?\s*\)$/i,
   cmyk: /^cmyk\(\s*(-?\d*\.?\d+)%?\s*,\s*(-?\d*\.?\d+)%?\s*,\s*(-?\d*\.?\d+)%?\s*,\s*(-?\d*\.?\d+)%?\s*\)$/i,
 }
+
+export const normalizeHue = (h: number): number => ((h % 360) + 360) % 360
+const clampAlpha = (a: number): number => clamp(a, 0, 1)
 
 /**
  * Parse hue value with unit conversion
@@ -81,10 +85,10 @@ export const hslaStringToHsva = (hslString: string): HsvaColor => {
   if (!match) throw new Error(`Invalid HSL color: ${hslString}`)
 
   return hslaToHsva({
-    h: parseHue(match[1], match[2]),
-    s: Number(match[3]),
-    l: Number(match[4]),
-    a: match[5] === undefined ? 1 : Number(match[5]) / (match[6] ? 100 : 1),
+    h: normalizeHue(parseHue(match[1], match[2])),
+    s: clamp(Number(match[3]), 0, 100),
+    l: clamp(Number(match[4]), 0, 100),
+    a: clampAlpha(match[5] === undefined ? 1 : Number(match[5]) / (match[6] ? 100 : 1)),
   })
 }
 
@@ -213,7 +217,7 @@ export const hsvaToHsla = (hsva: HsvaColor): HslaColor => {
  */
 export const hsvaToRgba = (hsva: HsvaColor): RgbaColor => {
   return memoize('rgba', hsva, ({ h, s, v, a }) => {
-    const normalizedH = ((h % 360) + 360) % 360
+    const normalizedH = normalizeHue(h)
     const hn = (normalizedH / 360) * 6
     const sn = s / 100
     const vn = v / 100
@@ -258,10 +262,10 @@ export const hsvaStringToHsva = (hsvString: string): HsvaColor => {
   if (!match) throw new Error(`Invalid HSV color: ${hsvString}`)
 
   return roundHsva({
-    h: parseHue(match[1], match[2]),
-    s: Number(match[3]),
-    v: Number(match[4]),
-    a: match[5] === undefined ? 1 : Number(match[5]) / (match[6] ? 100 : 1),
+    h: normalizeHue(parseHue(match[1], match[2])),
+    s: clamp(Number(match[3]), 0, 100),
+    v: clamp(Number(match[4]), 0, 100),
+    a: clampAlpha(match[5] === undefined ? 1 : Number(match[5]) / (match[6] ? 100 : 1)),
   })
 }
 
@@ -271,10 +275,10 @@ export const hwbStringToHsva = (hwbString: string): HsvaColor => {
   if (!match) throw new Error(`Invalid HWB color: ${hwbString}`)
 
   return hwbaToHsva({
-    h: parseHue(match[1], match[2]),
+    h: normalizeHue(parseHue(match[1], match[2])),
     w: Number(match[3]),
     b: Number(match[4]),
-    a: match[5] === undefined ? 1 : Number(match[5]) / (match[6] ? 100 : 1),
+    a: clampAlpha(match[5] === undefined ? 1 : Number(match[5]) / (match[6] ? 100 : 1)),
   })
 }
 
@@ -287,10 +291,10 @@ export const rgbaStringToHsva = (rgbaString: string): HsvaColor => {
   if (!match) throw new Error(`Invalid RGB color: ${rgbaString}`)
 
   return rgbaToHsva({
-    r: Number(match[1]) / (match[2] ? 100 / 255 : 1),
-    g: Number(match[3]) / (match[4] ? 100 / 255 : 1),
-    b: Number(match[5]) / (match[6] ? 100 / 255 : 1),
-    a: match[7] === undefined ? 1 : Number(match[7]) / (match[8] ? 100 : 1),
+    r: clamp(Number(match[1]) / (match[2] ? 100 / 255 : 1), 0, 255),
+    g: clamp(Number(match[3]) / (match[4] ? 100 / 255 : 1), 0, 255),
+    b: clamp(Number(match[5]) / (match[6] ? 100 / 255 : 1), 0, 255),
+    a: clampAlpha(match[7] === undefined ? 1 : Number(match[7]) / (match[8] ? 100 : 1)),
   })
 }
 
@@ -469,9 +473,9 @@ export const cmykStringToCmyk = (cmykString: string): CmykColor => {
   if (!match) throw new Error(`Invalid CMYK color: ${cmykString}`)
 
   return {
-    c: Number(match[1]),
-    m: Number(match[2]),
-    y: Number(match[3]),
-    k: Number(match[4]),
+    c: clamp(Number(match[1]), 0, 100),
+    m: clamp(Number(match[2]), 0, 100),
+    y: clamp(Number(match[3]), 0, 100),
+    k: clamp(Number(match[4]), 0, 100),
   }
 }

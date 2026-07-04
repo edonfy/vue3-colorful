@@ -253,6 +253,48 @@ describe('ColorPicker', () => {
 
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
     })
+
+    it('clears the display when modelValue becomes null', async () => {
+      const wrapper = mount(ColorPicker, {
+        props: {
+          modelValue: '#ff0000',
+          showInput: true,
+        },
+      })
+
+      await wrapper.setProps({ modelValue: null as never })
+
+      expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
+      expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+    })
+
+    it('clears the display when modelValue becomes undefined', async () => {
+      const wrapper = mount(ColorPicker, {
+        props: {
+          modelValue: '#ff0000',
+          showInput: true,
+        },
+      })
+
+      await wrapper.setProps({ modelValue: undefined as never })
+
+      expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
+      expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+    })
+
+    it('clears the display when modelValue becomes an empty string', async () => {
+      const wrapper = mount(ColorPicker, {
+        props: {
+          modelValue: '#ff0000',
+          showInput: true,
+        },
+      })
+
+      await wrapper.setProps({ modelValue: '' })
+
+      expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
+      expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+    })
   })
 
   describe('events', () => {

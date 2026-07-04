@@ -10,6 +10,7 @@ import {
   parseColor,
   parseColorValue,
 } from '../src/utils/converter'
+import type { HslaColor, RgbaColor } from '../src/types'
 
 describe('ColorConverter', () => {
   describe('parseColor', () => {
@@ -111,6 +112,46 @@ describe('ColorConverter', () => {
     })
   })
 
+  describe('formatColorValue object identity', () => {
+    const hsva = { h: 180, s: 50, v: 50, a: 0.8 }
+
+    it('returns fresh RGBA object identities', () => {
+      const first = formatColorValue(hsva, 'rgb', true, 'object')
+      const second = formatColorValue(hsva, 'rgb', true, 'object')
+
+      expect(first).toEqual(second)
+      expect(first).not.toBe(second)
+    })
+
+    it('isolates RGBA result mutations from the conversion cache', () => {
+      const first = formatColorValue(hsva, 'rgb', true, 'object') as RgbaColor
+      const original = first.r
+
+      first.r = 0
+
+      const second = formatColorValue(hsva, 'rgb', true, 'object') as RgbaColor
+      expect(second.r).toBe(original)
+    })
+
+    it('returns fresh HSLA object identities', () => {
+      const first = formatColorValue(hsva, 'hsl', true, 'object')
+      const second = formatColorValue(hsva, 'hsl', true, 'object')
+
+      expect(first).toEqual(second)
+      expect(first).not.toBe(second)
+    })
+
+    it('isolates HSLA result mutations from the conversion cache', () => {
+      const first = formatColorValue(hsva, 'hsl', true, 'object') as HslaColor
+      const original = first.s
+
+      first.s = 0
+
+      const second = formatColorValue(hsva, 'hsl', true, 'object') as HslaColor
+      expect(second.s).toBe(original)
+    })
+  })
+
   describe('default color helpers', () => {
     it('creates a fresh default HSVA object', () => {
       const first = createDefaultHsva()
@@ -136,6 +177,13 @@ describe('ColorConverter', () => {
         a: 0.5,
       })
       expect(parseColorValue({ h: 0, w: 0, b: 0 })).toEqual({ h: 0, s: 100, v: 100, a: 1 })
+    })
+
+    it('clamps out-of-range object color values', () => {
+      expect(parseColorValue({ r: 300, g: 0, b: -5 })).toEqual(
+        parseColorValue({ r: 255, g: 0, b: 0 })
+      )
+      expect(parseColorValue({ h: 400, s: 50, l: 50 }).h).toBe(40)
     })
 
     it('treats semantically equivalent colors as equal across formats', () => {
